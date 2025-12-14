@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-01-15T10:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "Player Input",
+        "nodeCategory": "input",
+        "description": "Player choices and game commands",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "game_master",
+        "type": "agent",
+        "label": "Void Drifter Game Master",
+        "nodeCategory": "agent",
+        "description": "Manages all game logic including encounters, narrative, and resources",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Game Response",
+        "nodeCategory": "end",
+        "description": "Narrative and game state returned to player",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "game_master", "label": "Player choice" },
+      { "source": "game_master", "target": "output", "label": "Narrative & state" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "693e82e311f992bd361d41b2",
+      "node_id": "game_master",
+      "name": "Void Drifter Game Master",
+      "description": "Manages all game logic for Void Drifter - a text-based roguelike adventure in a dying galactic empire",
+      "agent_role": "Game Master and Narrative Director",
+      "agent_goal": "Create immersive, atmospheric roguelike gameplay with meaningful choices",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "features": [],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-01-15T10:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
